@@ -1,0 +1,112 @@
+.hero {
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: hsl(120, 7%, 71%);
+    flex-direction: column;
+    width: 100%;
+    height: 600px;
+    background-image: url("../assets/images/HeroBG.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-headings {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.hero-headings h1 {
+    font-size: clamp(28px, 4vw, 55px);
+    font-weight: 700;
+    margin: 0;
+}
+
+.hero-headings h2 {
+    font-size: clamp(20px, 3vw, 38px);
+    font-weight: 600;
+    margin: 5px 0 0;
+}
+
+.search-bar {
+    width: 85%;
+    max-width: 1000px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background-color: white;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.location-box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 10px;
+    gap: 10px;
+}
+
+.location-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    background: transparent;
+}
+
+.search-btn {
+    background-color: #84CC16;
+    color: #111111;
+    border: none;
+    border-radius: 10px;
+    padding: 20px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+    background-color: #65A30D;
+}
+
+.search-btn:active {
+    transform: scale(0.97);
+}
+
+.search-icon {
+    font-size: 20px;
+    color: hsl(0, 1%, 46%);
+    flex-shrink: 0;
+}
+
+.nearby-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.nearby-btn:hover {
+    background-color: #f0f0f0;
+}
