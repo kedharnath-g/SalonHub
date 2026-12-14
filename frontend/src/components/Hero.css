@@ -6,12 +6,6 @@
     align-items: center;
     background-color: hsl(120, 7%, 71%);
     flex-direction: column;
-    width: 100%;
-    height: 600px;
-    background-image: url("../assets/images/HeroBG.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
 .hero-headings {
