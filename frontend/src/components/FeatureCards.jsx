@@ -2,6 +2,7 @@ import "./FeatureCards.css";
 import groomingImage from "../assets/images/Tools.png";
 import aiImage from "../assets/images/AiAssistence.png";
 import HaircutSearch from "./HaircutSearch";
+import { Link } from "react-router-dom";
 
 function FeatureCards() {
     return (
@@ -28,9 +29,9 @@ function FeatureCards() {
                             products to look your best.
                         </p>
 
-                        <a href="/shop" className="feature-button">
+                        <Link to="/shop" className="feature-button">
                             Shop Now →
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
