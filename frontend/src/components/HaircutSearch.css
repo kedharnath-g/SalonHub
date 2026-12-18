@@ -1,0 +1,89 @@
+.haircut-search-section {
+    width: 100%;
+    padding: 60px 6%;
+    text-align: center;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.haircut-search-section h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    color: black;
+    margin: 0 0 20px;
+}
+
+.haircut-search-section p {
+    font-size: clamp(16px, 1.8vw, 20px);
+    color: #666;
+    margin: 0 0 30px;
+}
+
+.haircut-search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.haircut-search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 20px;
+    font-size: 17px;
+    border: 1px solid #d5d5d5;
+    border-radius: 10px;
+    outline: none;
+}
+
+.haircut-search-container input:focus {
+    border-color: #a8ed00;
+}
+
+.haircut-search-container button {
+    background-color: #b5f000;
+    color: black;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 19px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.haircut-search-container button:hover {
+    background-color: #9ed600;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .haircut-search-section {
+        padding: 40px 5%;
+    }
+
+    .haircut-search-container {
+        flex-direction: column;
+    }
+
+    .haircut-search-container input,
+    .haircut-search-container button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.haircut-search-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 40px 30px;
+    text-align: center;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    box-sizing: border-box;
+}

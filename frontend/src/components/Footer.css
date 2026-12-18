@@ -1,0 +1,117 @@
+.footer {
+    width: 100%;
+    background-color: black;
+    color: white;
+    padding: 60px 6% 25px;
+    box-sizing: border-box;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr 1fr;
+    gap: 40px;
+}
+
+/* Brand section */
+
+.footer-brand h1 {
+    color: #B6F500;
+    font-size: 32px;
+    font-weight: 800;
+    font-style: italic;
+    margin: 0 0 20px;
+}
+
+.footer-brand p {
+    color: #aaaaaa;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Footer columns */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.footer-column a {
+    color: #dddddd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #B6F500;
+}
+
+/* Social media icons */
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.social-icons a {
+    font-size: 25px;
+    color: white;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.social-icons a:hover {
+    color: #B6F500;
+    transform: translateY(-3px);
+}
+
+/* Copyright section */
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 40px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid #333333;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #999999;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1000px) {
+    .footer-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer {
+        padding: 40px 5% 20px;
+    }
+}
