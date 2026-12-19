@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 
 import ProductCard from "./ProductCard";
-import products from "./products";
+import { useProducts } from "../../context/ProductContext";
 import "./ShopPage.css";
 
 function Shop() {
@@ -13,6 +13,8 @@ function Shop() {
     const [search, setSearch] = useState("");
 
     const { bag, addToBag, bagCount } = useCart();
+
+    const { products, loading, error } = useProducts();
 
     const categories = [
         "All",
@@ -31,6 +33,14 @@ function Shop() {
         product.name.toLowerCase()
             .includes(search.toLowerCase())
     );
+
+    if (loading) {
+        return <p>Loading products...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
 
     return (
         <section className="shop-page">

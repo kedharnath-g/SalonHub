@@ -1,11 +1,21 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import products from "./products";
+import { useProducts } from "../../context/ProductContext";
 import "./Cart.css";
 
 function Cart() {
 
     const { bag, removeFromBag, updateQuantity } = useCart();
+
+    const { products, loading, error } = useProducts();
+
+        if (loading) {
+        return <p>Loading products...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
 
     const cartProducts = products.filter(
         product => bag[product.id] > 0

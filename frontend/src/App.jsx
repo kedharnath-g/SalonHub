@@ -8,6 +8,8 @@ import Shop from "./pages/shop/ShopPage";
 import Cart from "./pages/shop/Cart";
 import Checkout from "./pages/shop/Checkout";
 import ProductDetails from "./pages/shop/ProductDetails";
+import AuthPage from "./pages/auth/AuthPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
     return (
@@ -27,12 +29,30 @@ function App() {
 
                 <Route path="/shop" element={<Shop />} />
 
-                <Route path="/checkout" element={<Checkout />} />
+                <Route
+                    path="/checkout"
+                    element={
+                        <ProtectedRoute>
+                            <Checkout />
+                        </ProtectedRoute>
+                    }
+                />
 
                 <Route
                     path="/shop/:productId"
                     element={<ProductDetails />}
                 />
+
+                <Route
+                    path="/signin"
+                    element={<AuthPage key="signin" mode="signin" />}
+                />
+
+                <Route
+                    path="/signup"
+                    element={<AuthPage key="signup" mode="signup" />}
+                />
+                
 
             </Routes>
 

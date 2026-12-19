@@ -1,36 +1,135 @@
 import logo from "../assets/images/mainLogo.png";
 import "./Navbar.css";
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
 
-    const [activePage, setActivePage] = useState("home");
+    const { user, logout, loading } = useAuth();
+
+    const navigate = useNavigate();
+
+    const location = useLocation();
+
+    const [logoutError, setLogoutError] = useState("");
+
+    useEffect(() => {
+
+        if (location.pathname === "/") {
+
+            if (location.hash) {
+
+                const section = document.getElementById(
+                    location.hash.substring(1)
+                );
+
+                section?.scrollIntoView({ behavior: "smooth" });
+
+            } else {
+
+                window.scrollTo(0, 0);
+            }
+        }
+
+    }, [location.pathname, location.hash]);
+
+    async function handleLogout() {
+
+        setLogoutError("");
+
+        try {
+
+            await logout();
+
+            navigate("/");
+
+        } catch (error) {
+
+            setLogoutError(error.message);
+        }
+    }
 
     return (
-        <nav className = "navbar">
-            <img className = "logo" src={logo} alt="OnlySaloon" />
+
+        <nav className="navbar">
+
+            <img
+                className="logo"
+                src={logo}
+                alt="OnlySaloon"
+            />
+
             <div className="nav-links">
 
-                    <a href="#home"
-                        className={activePage === "home" ? "active" : ""}
-                        onClick={() => setActivePage("home")}>
-                        Home
-                    </a>
+                <Link
+                    to="/"
+                    className={
+                        location.pathname === "/" && !location.hash
+                            ? "active" : ""
+                    }
+                >
+                    Home
+                </Link>
 
-                    <a href="#about"
-                        className={activePage === "about" ? "active" : ""}
-                        onClick={() => setActivePage("about")}>
-                        About Us
-                    </a>
+                <Link
+                    to="/#about"
+                    className={
+                        location.hash === "#about"
+                            ? "active" : ""
+                    }
+                >
+                    About Us
+                </Link>
 
-                    <a href="#contact"
-                        className={activePage === "contact" ? "active" : ""}
-                        onClick={() => setActivePage("contact")}>
-                        Contact Us
-                    </a>
+                <Link
+                    to="/#contact"
+                    className={
+                        location.hash === "#contact"
+                            ? "active" : ""
+                    }
+                >
+                    Contact Us
+                </Link>
 
-                    <button className="signin">Sign In</button>
+                {user ? (
+
+                    <>
+
+                        <span className="user-name">
+                            Hi, {user.fullName.split(" ")[0]}
+                        </span>
+
+                        <button
+                            className="signin"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+
+                    </>
+
+                ) : (
+
+                    <button
+                        className="signin"
+                        disabled={loading}
+                        onClick={() => navigate("/signin")}
+                    >
+                        Sign In
+                    </button>
+
+                )}
+
+                {logoutError && (
+                    <span className="logout-error" role="alert">
+                        {logoutError}
+                    </span>
+                )}
+
             </div>
+
         </nav>
     );
 }

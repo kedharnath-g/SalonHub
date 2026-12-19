@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import products from "./products";
+import { useProducts } from "../../context/ProductContext";
 import "./ProductDetails.css";
 
 function ProductDetails() {
@@ -8,6 +8,16 @@ function ProductDetails() {
     const { productId } = useParams();
 
     const { addToBag, bag } = useCart();
+
+    const { products, loading, error } = useProducts();
+
+    if (loading) {
+        return <p>Loading products...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
 
     const product = products.find(
         item => item.id === Number(productId)
