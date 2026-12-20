@@ -77,3 +77,29 @@
 .product-link:hover {
     text-decoration: underline;
 }
+
+.stock-available,
+.stock-low,
+.stock-out {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.stock-available {
+    color: #218838;
+}
+
+.stock-low {
+    color: #d97706;
+}
+
+.stock-out {
+    color: #c0392b;
+}
+
+.add-to-bag:disabled {
+    background: #e0e0e0;
+    color: #777;
+    cursor: not-allowed;
+}

@@ -58,11 +58,29 @@ function ProductDetails() {
                         {product.description || "Explore this grooming essential."}
                     </p>
 
+                    <p className={
+                        product.stockQuantity > 0
+                            ? "stock-available"
+                            : "stock-out"
+                    }>
+                        {product.stockQuantity > 0
+                            ? `${product.stockQuantity} in stock`
+                            : "Out of stock"}
+                    </p>
+
                     <button
                         className="add-to-bag"
+                        disabled={
+                            (bag[product.id] || 0) >=
+                            Math.min(product.stockQuantity, 99)
+                        }
                         onClick={() => addToBag(product)}
                     >
-                        Add to Bag ({bag[product.id] || 0})
+
+                        {product.stockQuantity === 0
+                            ? "Out of Stock"
+                            : "Add to Bag"}
+
                     </button>
 
                     <Link to="/cart" className="view-bag-btn">

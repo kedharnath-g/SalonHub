@@ -48,7 +48,7 @@ public class SecurityConfig {
                 .map(user -> User.builder()
                         .username(user.getEmail())
                         .password(user.getPasswordHash())
-                        .roles("USER")
+                        .roles(user.getRole())
                         .build())
                 .orElseThrow(() ->
                         new UsernameNotFoundException("User not found"));
@@ -89,6 +89,14 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/auth/me")
                         .authenticated()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/orders/my"
+                        ).authenticated()
+
+                        .requestMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
 
                         .anyRequest().denyAll()
                 )
@@ -138,7 +146,7 @@ public class SecurityConfig {
                 List.of("http://localhost:5173"));
 
         configuration.setAllowedMethods(
-                List.of("GET", "POST", "OPTIONS"));
+                List.of("GET", "POST", "PATCH", "OPTIONS"));
 
         configuration.setAllowedHeaders(
                 List.of("Content-Type", "X-CSRF-TOKEN"));

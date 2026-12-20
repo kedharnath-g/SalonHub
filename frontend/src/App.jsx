@@ -10,6 +10,8 @@ import Checkout from "./pages/shop/Checkout";
 import ProductDetails from "./pages/shop/ProductDetails";
 import AuthPage from "./pages/auth/AuthPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import MyOrders from "./pages/shop/MyOrders";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
     return (
@@ -53,7 +55,24 @@ function App() {
                     element={<AuthPage key="signup" mode="signup" />}
                 />
                 
+                <Route
+                    path="/my-orders"
+                    element={
+                        <ProtectedRoute>
+                            <MyOrders />
+                        </ProtectedRoute>
+                    }
+                />
 
+                <Route
+                    path="/admin"
+                    element={
+                        <ProtectedRoute requiredRole="ADMIN">
+                            <AdminDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+                
             </Routes>
 
             <Footer />

@@ -19,6 +19,9 @@ public class AppUser {
     @Column(nullable = false)
     private String passwordHash;
 
+    @Column(name = "account_role", nullable = false, length = 20)
+    private String role = "USER";
+
     public AppUser() {
     }
 
@@ -46,5 +49,9 @@ public class AppUser {
 
     public String getPasswordHash() {
         return passwordHash;
+    }
+
+    public String getRole() {
+        return role;
     }
 }

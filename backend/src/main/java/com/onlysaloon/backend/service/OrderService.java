@@ -23,6 +23,11 @@ import java.util.HashSet;
 import java.util.Set;
 import com.onlysaloon.backend.entity.AppUser;
 import com.onlysaloon.backend.repository.UserRepository;
+import com.onlysaloon.backend.dto.OrderHistoryResponse;
+
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.Comparator;
 
 @Service
 public class OrderService {
@@ -44,8 +49,60 @@ public class OrderService {
         this.userRepository = userRepository;
     }
 
+    @Transactional(readOnly = true)
+    public List<OrderHistoryResponse> getMyOrders(String email) {
+
+        List<CustomerOrder> orders =
+                orderRepository.findByUser_EmailOrderByCreatedAtDescIdDesc(
+                        email
+                );
+
+        if (orders.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> orderIds = orders.stream()
+                .map(CustomerOrder::getId)
+                .toList();
+
+        Map<Long, List<OrderItem>> itemsByOrder =
+                orderItemRepository
+                        .findByCustomerOrder_IdInOrderByIdAsc(orderIds)
+                        .stream()
+                        .collect(Collectors.groupingBy(
+                                item -> item.getCustomerOrder().getId()
+                        ));
+
+        return orders.stream().map(order -> {
+
+            List<OrderHistoryResponse.Item> items =
+                    itemsByOrder
+                            .getOrDefault(order.getId(), List.of())
+                            .stream()
+                            .map(item -> new OrderHistoryResponse.Item(
+                                    item.getProductId(),
+                                    item.getProductName(),
+                                    item.getQuantity(),
+                                    item.getUnitPrice()
+                            ))
+                            .toList();
+
+            return new OrderHistoryResponse(
+                    order.getId(),
+                    order.getCreatedAt(),
+                    order.getTotalAmount(),
+                    order.getStatus(),
+                    order.getPaymentMethod(),
+                    items
+            );
+
+        }).toList();
+    }
+
     @Transactional
-    public OrderResponse placeOrder(OrderRequest request,String email) {
+    public OrderResponse placeOrder(
+            OrderRequest request,
+            String email) {
 
         validateRequest(request);
 
@@ -62,6 +119,8 @@ public class OrderService {
 
         Set<Long> productIds = new HashSet<>();
 
+        // Validate all requested items
+
         for (OrderRequest.Item item : request.items()) {
 
             if (item == null ||
@@ -77,13 +136,46 @@ public class OrderService {
                         "Invalid product or quantity"
                 );
             }
+        }
+
+        // Process products in a consistent order
+
+        List<OrderRequest.Item> sortedItems =
+                request.items()
+                        .stream()
+                        .sorted(Comparator.comparing(
+                                OrderRequest.Item::productId
+                        ))
+                        .toList();
+
+        for (OrderRequest.Item item : sortedItems) {
 
             Product product = productRepository
-                    .findById(item.productId())
+
+                    .findByIdForUpdate(item.productId())
+
                     .orElseThrow(() -> new ResponseStatusException(
                             HttpStatus.BAD_REQUEST,
                             "Product not found"
                     ));
+
+            // Check available inventory
+
+            if (product.getStockQuantity() < item.quantity()) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Insufficient stock for " + product.getName()
+                );
+            }
+
+            // Deduct purchased quantity
+
+            product.setStockQuantity(
+                    product.getStockQuantity() - item.quantity()
+            );
+
+            // Calculate the price
 
             BigDecimal itemTotal = product.getPrice()
                     .multiply(BigDecimal.valueOf(item.quantity()));

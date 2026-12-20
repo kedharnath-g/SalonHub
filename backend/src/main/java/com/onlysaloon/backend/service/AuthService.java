@@ -87,7 +87,8 @@ public class AuthService {
         return new UserResponse(
                 savedUser.getId(),
                 savedUser.getFullName(),
-                savedUser.getEmail()
+                savedUser.getEmail(),
+                savedUser.getRole()
         );
     }
 
@@ -101,7 +102,8 @@ public class AuthService {
         return new UserResponse(
                 user.getId(),
                 user.getFullName(),
-                user.getEmail()
+                user.getEmail(),
+                user.getRole()
         );
     }
 }

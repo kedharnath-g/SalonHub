@@ -93,9 +93,33 @@ function Navbar() {
                     Contact Us
                 </Link>
 
+                <Link
+                    to="/my-orders"
+                    className={
+                        location.pathname === "/my-orders"
+                            ? "active" : ""
+                    }
+                >
+                    My Orders
+                </Link>
+
                 {user ? (
 
                     <>
+
+                        {user.role === "ADMIN" && (
+
+                            <Link
+                                to="/admin"
+                                className={
+                                    location.pathname === "/admin"
+                                        ? "active" : ""
+                                }
+                            >
+                                Dashboard
+                            </Link>
+
+                        )}
 
                         <span className="user-name">
                             Hi, {user.fullName.split(" ")[0]}

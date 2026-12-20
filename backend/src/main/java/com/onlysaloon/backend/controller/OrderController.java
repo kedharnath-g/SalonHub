@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import com.onlysaloon.backend.dto.OrderHistoryResponse;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -28,6 +30,15 @@ public class OrderController {
 
         return orderService.placeOrder(
                 request,
+                principal.getName()
+        );
+    }
+
+    @GetMapping("/my")
+    public List<OrderHistoryResponse> getMyOrders(
+            Principal principal) {
+
+        return orderService.getMyOrders(
                 principal.getName()
         );
     }

@@ -1,20 +1,23 @@
-import "./ProductCard.css";
 import { Link } from "react-router-dom";
+import "./ProductCard.css";
 
 function ProductCard({ product, onAddToBag, quantity }) {
+
+    const stock = product.stockQuantity;
+
+    const limit = Math.min(stock, 99);
+
     return (
+
         <div className="product-card">
 
             <div className="product-image">
-                <span>Product Image</span>
 
                 <img
                     src={product.image}
                     alt={product.name}
-                    onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                    }}
                 />
+
             </div>
 
             <div className="product-info">
@@ -38,16 +41,40 @@ function ProductCard({ product, onAddToBag, quantity }) {
                     ₹{product.price}
                 </h2>
 
+                <p className={
+                    stock === 0
+                        ? "stock-out"
+                        : stock <= 5
+                            ? "stock-low"
+                            : "stock-available"
+                }>
+
+                    {stock === 0
+                        ? "Out of stock"
+                        : stock <= 5
+                            ? `Only ${stock} left!`
+                            : `${stock} in stock`}
+
+                </p>
+
                 <button
                     className="add-to-bag"
+                    disabled={quantity >= limit}
                     onClick={() => onAddToBag(product)}
                 >
-                    {quantity > 0
-                        ? `Add to Bag (${quantity})`
-                        : "Add to Bag"}
+
+                    {stock === 0
+                        ? "Out of Stock"
+                        : quantity >= limit
+                            ? "Limit Reached"
+                            : quantity > 0
+                                ? `Add to Bag (${quantity})`
+                                : "Add to Bag"}
+
                 </button>
 
             </div>
+
         </div>
     );
 }

@@ -22,10 +22,23 @@ export function CartProvider({ children }) {
     }, [bag]);
 
     function addToBag(product) {
-        setBag(previousBag => ({
-            ...previousBag,
-            [product.id]: (previousBag[product.id] || 0) + 1
-        }));
+
+        setBag(previousBag => {
+
+            const currentQuantity =
+                previousBag[product.id] || 0;
+
+            const limit = Math.min(product.stockQuantity, 99);
+
+            if (currentQuantity >= limit) {
+                return previousBag;
+            }
+
+            return {
+                ...previousBag,
+                [product.id]: currentQuantity + 1
+            };
+        });
     }
 
     function removeFromBag(productId) {
@@ -36,17 +49,32 @@ export function CartProvider({ children }) {
         });
     }
 
-    function updateQuantity(productId, quantity) {
+    function updateQuantity(
+        productId,
+        quantity,
+        stockQuantity = 99
+    ) {
 
         if (quantity <= 0) {
             removeFromBag(productId);
             return;
         }
 
-        setBag(previousBag => ({
-            ...previousBag,
-            [productId]: quantity
-        }));
+        setBag(previousBag => {
+
+            const currentQuantity = previousBag[productId] || 0;
+
+            const limit = Math.min(stockQuantity, 99);
+
+            if (quantity > currentQuantity && quantity > limit) {
+                return previousBag;
+            }
+
+            return {
+                ...previousBag,
+                [productId]: quantity
+            };
+        });
     }
 
     function clearBag() {

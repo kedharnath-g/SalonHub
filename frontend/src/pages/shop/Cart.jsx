@@ -72,12 +72,18 @@ function Cart() {
 
                                         <span>{bag[product.id]}</span>
 
-                                        <button onClick={() =>
-                                            updateQuantity(
-                                                product.id,
-                                                bag[product.id] + 1
-                                            )
-                                        }>
+                                        <button
+                                            disabled={
+                                                bag[product.id] >= Math.min(product.stockQuantity, 99)
+                                            }
+                                            onClick={() =>
+                                                updateQuantity(
+                                                    product.id,
+                                                    bag[product.id] + 1,
+                                                    product.stockQuantity
+                                                )
+                                            }
+                                        >
                                             +
                                         </button>
 

@@ -10,7 +10,12 @@ function Checkout() {
 
     const { bag, clearBag } = useCart();
 
-    const { products, loading, error } = useProducts();
+    const {
+        products,
+        loading,
+        error,
+        refreshProducts
+    } = useProducts();
 
     const [order, setOrder] = useState(null);
 
@@ -104,6 +109,15 @@ function Checkout() {
                 }
             );
 
+            if (response.status === 409) {
+
+                refreshProducts();
+
+                throw new Error(
+                    "Some products have insufficient stock. Please check your bag."
+                );
+            }
+
             if (!response.ok) {
                 throw new Error(
                     `Order failed. HTTP status: ${response.status}`
@@ -119,6 +133,8 @@ function Checkout() {
             });
 
             clearBag();
+
+            refreshProducts();
 
         } catch (error) {
 

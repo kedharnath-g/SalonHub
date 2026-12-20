@@ -15,6 +15,9 @@ public class Product {
 
     private String category;
 
+    @Column(name = "stock_quantity", nullable = false)
+    private int stockQuantity;
+
     @Column(precision = 10, scale = 2)
     private BigDecimal price;
 
@@ -26,6 +29,14 @@ public class Product {
     private String description;
 
     public Product() {
+    }
+
+    public int getStockQuantity() {
+        return stockQuantity;
+    }
+
+    public void setStockQuantity(int stockQuantity) {
+        this.stockQuantity = stockQuantity;
     }
 
     public Long getId() {

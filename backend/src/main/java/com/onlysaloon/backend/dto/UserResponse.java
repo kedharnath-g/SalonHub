@@ -4,7 +4,8 @@ public record UserResponse(
 
         Long id,
         String fullName,
-        String email
+        String email,
+        String role
 
 ) {
 }
