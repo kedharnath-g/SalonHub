@@ -1,0 +1,151 @@
+.admin-orders-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 5% 60px;
+    min-height: 60vh;
+}
+
+.admin-orders-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-orders-heading h1 {
+    font-size: 36px;
+}
+
+.back-dashboard {
+    color: black;
+    text-decoration: none;
+    padding: 12px 18px;
+    background: #b5f000;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.order-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.order-filter {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.order-filter.selected {
+    background: #111;
+    color: white;
+}
+
+.admin-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.admin-order {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.admin-order-top p {
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.admin-order-status {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-order-status.placed {
+    background: #e6efff;
+    color: #2563eb;
+}
+
+.admin-order-status.processing {
+    background: #fff3cd;
+    color: #986600;
+}
+
+.admin-order-status.shipped {
+    background: #eee5ff;
+    color: #6d28d9;
+}
+
+.admin-order-status.delivered {
+    background: #e3f7e7;
+    color: #218838;
+}
+
+.admin-order-customer {
+    padding: 20px;
+}
+
+.admin-order-customer p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.admin-order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+}
+
+.admin-order-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+}
+
+.update-status-btn {
+    background: #b5f000;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.update-status-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.delivery-completed {
+    color: #218838;
+    font-weight: 600;
+}

@@ -12,6 +12,7 @@ import AuthPage from "./pages/auth/AuthPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MyOrders from "./pages/shop/MyOrders";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminOrders from "./pages/admin/AdminOrders";
 
 function App() {
     return (
@@ -69,6 +70,15 @@ function App() {
                     element={
                         <ProtectedRoute requiredRole="ADMIN">
                             <AdminDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/orders"
+                    element={
+                        <ProtectedRoute requiredRole="ADMIN">
+                            <AdminOrders />
                         </ProtectedRoute>
                     }
                 />

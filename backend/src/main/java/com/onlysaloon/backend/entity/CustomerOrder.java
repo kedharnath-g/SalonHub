@@ -68,6 +68,10 @@ public class CustomerOrder {
         this.user = user;
     }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     public Long getId() {
         return id;
     }

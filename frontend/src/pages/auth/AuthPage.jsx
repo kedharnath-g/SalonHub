@@ -20,10 +20,16 @@ function AuthPage({ mode }) {
     const location = useLocation();
 
     const returnTo =
-        ["/checkout", "/my-orders", "/admin"]
-            .includes(location.state?.returnTo)
-            ? location.state.returnTo
-            : "/";
+    [
+        "/checkout",
+        "/my-orders",
+        "/admin",
+        "/admin/orders"
+    ].includes(location.state?.returnTo)
+
+        ? location.state.returnTo
+
+        : "/";
 
     const [error, setError] = useState("");
 

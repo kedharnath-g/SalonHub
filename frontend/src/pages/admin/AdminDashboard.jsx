@@ -3,6 +3,10 @@ import { useProducts } from "../../context/ProductContext";
 
 import "./AdminDashboard.css";
 
+import { Link } from "react-router-dom";
+
+import AddProduct from "./AddProduct";
+
 const API = "http://localhost:8080/api";
 
 function ProductEditor({ product, onUpdated }) {
@@ -263,6 +267,16 @@ function AdminDashboard() {
         refreshProducts();
     }
 
+    function handleProductCreated(newProduct) {
+
+    setProducts(previousProducts => [
+        ...previousProducts,
+        newProduct
+    ]);
+
+    refreshProducts();
+}
+
     const totalStock = products.reduce(
         (total, product) =>
             total + product.stockQuantity,
@@ -287,6 +301,13 @@ function AdminDashboard() {
 
             <h1>Admin Dashboard</h1>
 
+            <Link
+                to="/admin/orders"
+                className="manage-orders-btn"
+            >
+                Manage Orders →
+            </Link>
+
             <div className="admin-stats">
 
                 <div className="admin-stat-card">
@@ -305,6 +326,8 @@ function AdminDashboard() {
                 </div>
 
             </div>
+
+            <AddProduct onCreated={handleProductCreated} />
 
             <h2 className="admin-section-title">
                 Manage Products

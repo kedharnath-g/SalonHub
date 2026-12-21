@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import com.onlysaloon.backend.dto.CreateProductRequest;
+import org.springframework.http.HttpStatus;
+
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -35,5 +38,13 @@ public class AdminController {
                 id,
                 request
         );
+    }
+
+    @PostMapping("/products")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Product createProduct(
+            @RequestBody CreateProductRequest request) {
+
+        return adminProductService.createProduct(request);
     }
 }

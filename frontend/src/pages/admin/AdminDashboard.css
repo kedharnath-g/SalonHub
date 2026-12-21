@@ -144,3 +144,47 @@
         font-size: 28px;
     }
 }
+
+.manage-orders-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    color: black;
+    background: #b5f000;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.admin-add-product {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 40px;
+}
+
+.admin-add-product h2 {
+    margin-bottom: 25px;
+}
+
+.admin-add-product select,
+.admin-add-product textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.admin-full-width {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    .admin-add-product .admin-fields {
+        grid-template-columns: 1fr;
+    }
+}
