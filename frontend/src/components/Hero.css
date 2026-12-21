@@ -6,12 +6,27 @@
     align-items: center;
     background-color: hsl(120, 7%, 71%);
     flex-direction: column;
+    height: 600px;
 }
 
 .hero-headings {
     text-align: center;
     margin-bottom: 30px;
-    color: white;
+    color: rgb(18, 17, 17);
+}
+
+.top {
+    width: clamp(120px, 15vw, 200px);
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.bottom {
+    width: clamp(120px, 15vw, 200px);
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
 }
 
 .hero-headings h1 {
@@ -22,8 +37,9 @@
 
 .hero-headings h2 {
     font-size: clamp(20px, 3vw, 38px);
-    font-weight: 600;
+    font-weight: 300;
     margin: 5px 0 0;
+    color: #2d2d2d;
 }
 
 .search-bar {
@@ -36,6 +52,7 @@
     background-color: white;
     border-radius: 15px;
     box-sizing: border-box;
+    margin-top: 50px;
 }
 
 .location-box {
@@ -59,7 +76,7 @@
 }
 
 .search-btn {
-    background-color: #84CC16;
+    background-color:  #baed21;
     color: #111111;
     border: none;
     border-radius: 10px;
@@ -71,7 +88,8 @@
 }
 
 .search-btn:hover {
-    background-color: #65A30D;
+    background-color: black;
+    color: white;
 }
 
 .search-btn:active {

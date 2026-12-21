@@ -11,7 +11,7 @@
 
 .logo {
     width: auto;
-    height: 75px;
+    height: 70px;
 }
 
 .nav-links {
@@ -93,4 +93,8 @@
 .logout-error {
     color: #c0392b;
     font-size: 13px;
+}
+
+.logo {
+    cursor: pointer;
 }

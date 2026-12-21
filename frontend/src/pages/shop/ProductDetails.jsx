@@ -7,7 +7,7 @@ function ProductDetails() {
 
     const { productId } = useParams();
 
-    const { addToBag, bag } = useCart();
+    const { addToBag, bag, bagCount } = useCart();
 
     const { products, loading, error } = useProducts();
 
@@ -49,7 +49,9 @@ function ProductDetails() {
                     <h1>{product.name}</h1>
 
                     <p className="product-rating">
-                        ★ {product.rating}
+                        {product.rating > 0
+                            ? `★ ${product.rating}`
+                            : "No ratings yet"}
                     </p>
 
                     <h2>₹{product.price}</h2>
@@ -76,15 +78,17 @@ function ProductDetails() {
                         }
                         onClick={() => addToBag(product)}
                     >
-
                         {product.stockQuantity === 0
                             ? "Out of Stock"
-                            : "Add to Bag"}
-
+                            : (bag[product.id] || 0) >= Math.min(product.stockQuantity, 99)
+                                ? "Limit Reached"
+                                : bag[product.id] > 0
+                                    ? `Add to Bag (${bag[product.id]})`
+                                    : "Add to Bag"}
                     </button>
 
                     <Link to="/cart" className="view-bag-btn">
-                        View Bag
+                       🛒 View Bag ({bagCount})
                     </Link>
 
                 </div>

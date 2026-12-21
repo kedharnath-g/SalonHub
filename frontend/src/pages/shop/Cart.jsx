@@ -5,8 +5,12 @@ import "./Cart.css";
 
 function Cart() {
 
-    const { bag, removeFromBag, updateQuantity } = useCart();
-
+    const {
+        bag,
+        removeFromBag,
+        updateQuantity,
+        clearBag
+    } = useCart();
     const { products, loading, error } = useProducts();
 
         if (loading) {
@@ -137,6 +141,17 @@ function Cart() {
                         >
                             Continue Shopping
                         </Link>
+
+                        <button
+                            className="clear-bag-btn"
+                            onClick={() => {
+                                if (window.confirm("Do you want to empty your bag?")) {
+                                    clearBag();
+                                }
+                            }}
+                        >
+                            Clear Bag
+                        </button>
 
                     </div>
 

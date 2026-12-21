@@ -17,20 +17,22 @@ function Navbar() {
 
     useEffect(() => {
 
-        if (location.pathname === "/") {
+        if (location.pathname === "/" && location.hash) {
 
-            if (location.hash) {
+            const section = document.getElementById(
+                location.hash.substring(1)
+            );
 
-                const section = document.getElementById(
-                    location.hash.substring(1)
-                );
+            section?.scrollIntoView({ behavior: "smooth" });
 
-                section?.scrollIntoView({ behavior: "smooth" });
+        } else {
 
-            } else {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "instant"
+            });
 
-                window.scrollTo(0, 0);
-            }
         }
 
     }, [location.pathname, location.hash]);
@@ -55,11 +57,13 @@ function Navbar() {
 
         <nav className="navbar">
 
-            <img
-                className="logo"
-                src={logo}
-                alt="OnlySaloon"
-            />
+            <Link to="/">
+                <img
+                    className="logo"
+                    src={logo}
+                    alt="SalonHub"
+                />
+            </Link>
 
             <div className="nav-links">
 
@@ -71,26 +75,6 @@ function Navbar() {
                     }
                 >
                     Home
-                </Link>
-
-                <Link
-                    to="/#about"
-                    className={
-                        location.hash === "#about"
-                            ? "active" : ""
-                    }
-                >
-                    About Us
-                </Link>
-
-                <Link
-                    to="/#contact"
-                    className={
-                        location.hash === "#contact"
-                            ? "active" : ""
-                    }
-                >
-                    Contact Us
                 </Link>
 
                 <Link

@@ -109,8 +109,8 @@ function AuthPage({ mode }) {
 
                 <p className="auth-subtitle">
                     {isSignUp
-                        ? "Join OnlySaloon today"
-                        : "Sign in to your OnlySaloon account"}
+                        ? "Join SalonHub today"
+                        : "Sign in to your SalonHub account"}
                 </p>
 
                 <form onSubmit={handleSubmit}>

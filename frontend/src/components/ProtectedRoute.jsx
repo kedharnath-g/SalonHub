@@ -18,6 +18,33 @@ function ProtectedRoute({ children, requiredRole }) {
 
     if (!user) {
 
+        if (location.pathname === "/my-orders") {
+            return (
+                <section className="my-orders-page">
+
+                    <h1>My Orders</h1>
+
+                    <div className="no-orders">
+
+                        <h2>You are not signed in</h2>
+
+                        <p>
+                            Please sign in to view your order history.
+                        </p>
+
+                        <Link
+                            to="/signin"
+                            state={{ returnTo: "/my-orders" }}
+                        >
+                            Sign In
+                        </Link>
+
+                    </div>
+
+                </section>
+            );
+        }
+
         return (
             <Navigate
                 to="/signin"

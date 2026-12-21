@@ -8,7 +8,7 @@ function Footer() {
             <div className="footer-container">
 
                 <div className="footer-brand">
-                    <h1>OnlySaloon</h1>
+                    <h1>SalonHub</h1>
 
                     <p>Your style. Your barber. Your choice.</p>
 
@@ -21,9 +21,7 @@ function Footer() {
                     <h3>Company</h3>
 
                     <a href="/">Home</a>
-                    <a href="/about">About Us</a>
-                    <a href="/contact">Contact Us</a>
-                    <a href="/partner">Partner with Us</a>
+                    
                 </div>
 
                 <div className="footer-column">

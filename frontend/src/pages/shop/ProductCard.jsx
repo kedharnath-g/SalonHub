@@ -34,7 +34,9 @@ function ProductCard({ product, onAddToBag, quantity }) {
                 </Link>
 
                 <p className="product-rating">
-                    ★ {product.rating}
+                    {product.rating > 0
+                        ? `★ ${product.rating}`
+                        : "No ratings yet"}
                 </p>
 
                 <h2 className="product-price">

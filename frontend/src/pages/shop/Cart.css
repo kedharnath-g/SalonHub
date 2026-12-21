@@ -108,3 +108,39 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+.clear-bag-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: transparent;
+    color: #c0392b;
+    border: 1px solid #c0392b;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.clear-bag-btn:hover {
+    background: #c0392b;
+    color: white;
+}
+
+.empty-cart a {
+    display: inline-block;
+    background: #b5f000;
+    color: black;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: 0.2s;
+}
+
+.empty-cart a:hover {
+    background: #a2d900;
+}

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./Hero.css";
 import { FiSearch, FiNavigation } from "react-icons/fi";
+import top from "../assets/images/top.png";
+import bottom from "../assets/images/bottom.png";
 
 function Hero() {
 
@@ -9,10 +11,22 @@ function Hero() {
     return (
         <section className="hero">
             
+            <img
+                src={top}
+                alt=""
+                className="top"
+            />
+
             <div className="hero-headings">
-                <h1>Find the best saloons nearby</h1>
+                <h1>Find the best salons nearby</h1>
                 <h2>Get your desired haircut</h2>
             </div>
+
+            <img
+                src={bottom}
+                alt=""
+                className="bottom"
+            />
 
             <div className="search-bar">
 
