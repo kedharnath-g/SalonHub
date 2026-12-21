@@ -7,7 +7,7 @@ SalonHub is a full-stack web application designed to simplify salon discovery an
 
 The e-commerce module is currently functional. Additional features are planned and the project is under active development.
 
-## Implemented Features
+## Implemented Features — E-Commerce Module
 
 - User registration and authentication
 - Product browsing, searching and filtering
@@ -19,9 +19,17 @@ The e-commerce module is currently functional. Additional features are planned a
 
 ## Planned Features
 
-- Nearby salon discovery
-- Hairstyle-based barber recommendations
-- AI-powered multilingual haircut assistant
+### 1. Nearby Salon Discovery
+
+Helps users discover salons near their current or manually entered location.
+
+### 2. Hairstyle-Based Barber Recommendations
+
+Helps users find barbers who specialize in their desired hairstyle. Users can search for a specific haircut and discover suitable barbers based on their expertise and customer feedback.
+
+### 3. AI-Powered Haircut Assistant
+
+Bridges the communication gap between customers and barbers. Users can describe their desired haircut, and the AI assistant will convert it into clear haircut instructions in the barber's preferred language, presented as a shareable card.
 
 ## Tech Stack
 
@@ -37,10 +45,6 @@ The e-commerce module is currently functional. Additional features are planned a
 
 - `frontend/` — React application
 - `backend/` — Spring Boot application
-
-## Development Status
-
-The e-commerce module has been implemented. The remaining modules will be developed incrementally.
 
 ## Developer
 
