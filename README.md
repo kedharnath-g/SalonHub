@@ -45,6 +45,64 @@ Bridges the communication gap between customers and barbers. Users can describe 
 
 - `frontend/` — React application
 - `backend/` — Spring Boot application
+- `screenshots/` — Application screenshots
+
+## Application Screenshots
+
+### Home Page
+
+![Home Page](screenshots/homepage.png)
+
+<details>
+<summary><b>Customer Interface</b></summary>
+
+#### Grooming Store
+
+![Grooming Store](screenshots/shop.png)
+
+#### Product Details
+
+![Product Details](screenshots/product.png)
+
+#### Shopping Cart
+
+![Shopping Cart](screenshots/cart.png)
+
+#### Checkout
+
+![Checkout](screenshots/checkout.png)
+
+</details>
+
+<details>
+<summary><b>Authentication and Customer Orders</b></summary>
+
+#### Sign In
+
+![Sign In](screenshots/sign-in.png)
+
+#### My Orders — Guest Access
+
+![Guest Access](screenshots/orders-guest.png)
+
+#### My Orders — Authenticated User
+
+![Order History](screenshots/orderHistory.png)
+
+</details>
+
+<details>
+<summary><b>Admin Interface</b></summary>
+
+#### Admin Dashboard and Product Management
+
+![Admin Dashboard](screenshots/dashboard.png)
+
+#### Order Management
+
+![Order Management](screenshots/orderManagement.png)
+
+</details>
 
 ## Developer
 
