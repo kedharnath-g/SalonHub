@@ -1,0 +1,14 @@
+# IDE files
+.idea/
+.vscode/
+
+# Build files and dependencies
+node_modules/
+target/
+dist/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+application-local.properties
